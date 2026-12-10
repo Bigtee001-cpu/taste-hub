@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASTE HUB | American Restaurant</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --red: #c62828;
+    --dark: #171717;
+    --gold: #e6ae45;
+    --cream: #fffaf2;
+    --gray: #777;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+button, input {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+}
+/* NAVIGATION */
+header {
+    background: var(--dark);
+    padding: 20px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.logo {
+    color: white;
+    font-size: 28px;
+    font-weight: 900;
+}
+.logo span {
+    color: var(--gold);
+}
+.nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+.nav-links a:hover {
+    color: var(--gold);
+}
+.cart-button {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+/* HERO */
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+}
+.hero-content {
+    max-width: 650px;
+    color: white;
+}
+.tag {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+.hero h2 {
+    font-size: 56px;
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+.primary-btn {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    padding: 16px 28px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+/* SECTIONS */
+section {
+    padding: 75px 7%;
+}
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.section-heading h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+.section-heading p {
+    color: var(--gray);
+    line-height: 1.7;
+}
+/* ABOUT */
+.introduction {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+.introduction h2 {
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+.introduction p {
+    color: var(--gray);
+    font-size: 17px;
+    line-height: 1.9;
+}
+/* SEARCH */
+.search-section {
+    background: #f1e9dc;
+    text-align: center;
+}
+.search-box {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    background: white;
+    border-radius: 7px;
+    overflow: hidden;
+}
+.search-box input {
+    flex: 1;
+    padding: 17px;
+    border: none;
+    outline: none;
+}
+.search-box button {
+    background: var(--dark);
+    color: white;
+    border: none;
+    padding: 0 25px;
+}
+/* CATEGORIES */
+.category-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+.category-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+.category-btn.active,
+.category-btn:hover {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
+/* FOOD GRID */
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,.08);
+    transition: .3s;
+}
+.food-card:hover {
+    transform: translateY(-6px);
+}
+.food-card img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+    background: #eee;
+}
+.food-info {
+    padding: 18px;
+}
+.food-info h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+.food-info p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+    min-height: 42px;
+}
+.food-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+.price {
+    color: var(--red);
+    font-size: 17px;
+    font-weight: bold;
+}
+.add-btn {
+    background: var(--dark);
+    color: white;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.add-btn:hover {
+    background: var(--red);
+}
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: var(--gray);
+}
+/* WHY US */
+.why-us {
+    background: var(--dark);
+    color: white;
+}
+.why-us .section-heading h2 {
+    color: white;
+}
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.feature {
+    text-align: center;
+    padding: 28px 20px;
+    background: #252525;
+    border-radius: 10px;
+}
+.feature h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+.feature p {
+    color: #ddd;
+    line-height: 1.7;
+}
+/* REVIEWS */
+.reviews {
+    background: #f1e9dc;
+}
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+.review-card {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+}
+.review-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+.stars {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+/* NEWSLETTER */
+.newsletter {
+    text-align: center;
+}
+.newsletter p {
+    color: var(--gray);
+    margin: 15px 0 20px;
+}
+.newsletter form {
+    display: flex;
+    gap: 10px;
+    max-width: 500px;
+    margin: auto;
+}
+.newsletter input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.newsletter button {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 5px;
+}
+/* FOOTER */
+footer {
+    background: #101010;
+    color: white;
+    padding: 50px 7% 20px;
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 35px;
+}
+footer h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+footer p, footer a {
+    color: #ddd;
+    text-decoration: none;
+    line-height: 2;
+    font-size: 14px;
+}
+.footer-bottom {
+    border-top: 1px solid #ffffff30;
+    padding-top: 20px;
+    text-align: center;
+}
+/* CART */
+.cart-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+.cart-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+.cart-box h2 {
+    margin-bottom: 20px;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #ddd;
+}
+.cart-item button {
+    padding: 4px 9px;
+    border: none;
+    background: var(--red);
+    color: white;
+    border-radius: 4px;
+}
+.cart-total {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+.close-cart {
+    background: var(--dark);
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 5px;
+}
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--dark);
+    color: white;
+    padding: 16px 22px;
+    border-radius: 7px;
+    display: none;
+    z-index: 3000;
+}
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    .food-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media(max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+    }
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .hero {
+        min-height: 470px;
+        padding: 45px 6%;
+    }
+    .hero h2 {
+        font-size: 39px;
+    }
+    .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+    .food-card img {
+        height: 145px;
+    }
+    .food-info {
+        padding: 12px;
+    }
+    .food-info h3 {
+        font-size: 15px;
+    }
+    .food-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .add-btn {
+        width: 100%;
+    }
+    .review-grid,
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+    .newsletter form {
+        flex-direction: column;
+    }
+}
+@media(max-width: 380px) {
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="navbar">
+<h1 class="logo">TASTE <span>HUB.</span></h1>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<button class="cart-button" onclick="showCart()">
+🛒 Cart (<span id="cart-count">0</span>)
+</button>
+</nav>
+</header>
+<section class="hero" id="home">
+<div class="hero-content">
+<p class="tag">WELCOME TO TASTE HUB</p>
+<h2>Good Food. Great Taste. Unforgettable Moments.</h2>
+<p>
+Discover delicious American favourites, freshly prepared
+burgers, pizzas, grilled meals and desserts.
+</p>
+<a href="#menu" class="primary-btn">Explore Our Menu →</a>
+</div>
+</section>
+<section id="about">
+<div class="introduction">
+<h2>Welcome to TASTE HUB</h2>
+<p>
+At TASTE HUB, we believe great food brings people together.
+Enjoy delicious burgers, freshly baked pizzas, crispy chicken,
+classic American meals and irresistible desserts.
+</p>
+</div>
+</section>
+<section class="search-section">
+<div class="section-heading">
+<h2>Find Your Favourite Food</h2>
+<p>Search our collection of delicious meals.</p>
+</div>
+<div class="search-box">
+<input type="text" id="food-search"
+placeholder="Search burgers, pizza, chicken...">
+<button onclick="searchFood()">Search</button>
+</div>
+</section>
+<section id="menu">
+<div class="section-heading">
+<h2>Explore Our Menu</h2>
+<p>Something delicious for every craving.</p>
+</div>
+<div class="category-list">
+<button class="category-btn active" onclick="filterFood('all',this)">All Foods</button>
+<button class="category-btn" onclick="filterFood('burgers',this)">Burgers</button>
+<button class="category-btn" onclick="filterFood('pizza',this)">Pizza</button>
+<button class="category-btn" onclick="filterFood('chicken',this)">Chicken</button>
+<button class="category-btn" onclick="filterFood('sides',this)">Sides</button>
+<button class="category-btn" onclick="filterFood('mains',this)">Main Courses</button>
+<button class="category-btn" onclick="filterFood('desserts',this)">Desserts</button>
+<button class="category-btn" onclick="filterFood('drinks',this)">Drinks</button>
+</div>
+<div class="food-grid" id="food-grid"></div>
+<p class="no-results" id="no-results">
+No matching food found. Try another search.
+</p>
+</section>
+<section class="why-us">
+<div class="section-heading">
+<h2>Why Choose TASTE HUB?</h2>
+<p>Great food, quality ingredients and excellent service.</p>
+</div>
+<div class="features">
+<div class="feature">
+<h3>Fresh Ingredients</h3>
+<p>We value fresh ingredients and delicious meals.</p>
+</div>
+<div class="feature">
+<h3>Fast Service</h3>
+<p>Enjoy convenient ordering and efficient service.</p>
+</div>
+<div class="feature">
+<h3>Great Value</h3>
+<p>Delicious food at competitive prices.</p>
+</div>
+<div class="feature">
+<h3>Made With Care</h3>
+<p>Every meal is prepared with attention to quality.</p>
+</div>
+</div>
+</section>
+<section class="reviews" id="reviews">
+<div class="section-heading">
+<h2>Customer Reviews</h2>
+<p>What people are saying about TASTE HUB.</p>
+</div>
+<div class="review-grid">
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"The cheeseburger was delicious! Great flavour and excellent presentation."</p>
+<strong>Restaurant Guest</strong>
+</div>
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"The pizza was amazing. Definitely one of my favourite places to eat."</p>
+<strong>Happy Customer</strong>
+</div>
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"Great food, lovely desserts and a wonderful experience."</p>
+<strong>Food Lover</strong>
+</div>
+</div>
+</section>
+<section class="newsletter">
+<h2>Join the TASTE HUB Community</h2>
+<p>Subscribe for menu updates, special offers and restaurant news.</p>
+<form onsubmit="subscribe(event)">
+<input type="email" placeholder="Your email address" required>
+<button type="submit">Subscribe</button>
+</form>
+</section>
+<footer id="contact">
+<div class="footer-content">
+<div>
+<h3>TASTE HUB</h3>
+<p>Great Food. Great Taste. Unforgettable Moments.</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<p><a href="#home">Home</a></p>
+<p><a href="#menu">Menu</a></p>
+<p><a href="#about">About Us</a></p>
+<p><a href="#reviews">Reviews</a></p>
+</div>
+<div>
+<h3>Contact</h3>
+<p>Email: hello@tastehub.example</p>
+<p>Phone: Coming soon</p>
+<p>Opening Hours: Daily, 9 AM – 10 PM</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 TASTE HUB. All Rights Reserved.</p>
+</div>
+</footer>
+<div class="cart-overlay" id="cart-overlay">
+<div class="cart-box">
+<h2>Your Shopping Cart 🛒</h2>
+<div id="cart-items"></div>
+<div class="cart-total" id="cart-total">
+Total: $0.00
+</div>
+<button class="close-cart" onclick="closeCart()">Continue Shopping</button>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* EVERY MENU ITEM HAS A DIFFERENT PHOTO URL */
+const foods = [
+{
+name:"Classic Cheeseburger",
+category:"burgers",
+price:12.99,
+emoji:"🍔",
+description:"Juicy beef patty, melted cheese, lettuce and tomato.",
+image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Double Beef Burger",
+category:"burgers",
+price:15.99,
+emoji:"🍔",
+description:"Two delicious beef patties with melted cheese.",
+image:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"BBQ Burger",
+category:"burgers",
+price:14.99,
+emoji:"🍔",
+description:"Beef burger topped with smoky barbecue sauce.",
+image:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Crispy Chicken Burger",
+category:"burgers",
+price:13.49,
+emoji:"🍔",
+description:"Crispy chicken breast with lettuce and sauce.",
+image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Pepperoni Pizza",
+category:"pizza",
+price:16.99,
+emoji:"🍕",
+description:"Classic pizza topped with pepperoni and cheese.",
+image:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Margherita Pizza",
+category:"pizza",
+price:14.99,
+emoji:"🍕",
+description:"Fresh mozzarella, tomato sauce and basil.",
+image:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"BBQ Chicken Pizza",
+category:"pizza",
+price:18.99,
+emoji:"🍕",
+description:"Chicken, barbecue sauce and melted cheese.",
+image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Meat Lovers Pizza",
+category:"pizza",
+price:19.99,
+emoji:"🍕",
+description:"Loaded with a variety of savoury meats.",
+image:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Southern Fried Chicken",
+category:"chicken",
+price:11.99,
+emoji:"🍗",
+description:"Crispy golden chicken with signature seasoning.",
+image:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Buffalo Chicken Wings",
+category:"chicken",
+price:10.99,
+emoji:"🍗",
+description:"Spicy wings served with creamy dipping sauce.",
+image:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Chicken Tenders",
+category:"chicken",
+price:9.99,
+emoji:"🍗",
+description:"Golden crispy chicken strips with dipping sauce.",
+image:"https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"BBQ Chicken",
+category:"chicken",
+price:14.99,
+emoji:"🍗",
+description:"Grilled chicken coated in smoky BBQ sauce.",
+image:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"French Fries",
+category:"sides",
+price:4.99,
+emoji:"🍟",
+description:"Golden crispy fries with a touch of seasoning.",
+image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Onion Rings",
+category:"sides",
+price:5.99,
+emoji:"🧅",
+description:"Crispy battered onion rings.",
+image:"https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Loaded Fries",
+category:"sides",
+price:8.99,
+emoji:"🍟",
+description:"Fries topped with cheese and savoury toppings.",
+image:"https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Mac and Cheese",
+category:"sides",
+price:7.99,
+emoji:"🧀",
+description:"Creamy macaroni with melted cheese.",
+image:"https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Grilled Steak",
+category:"mains",
+price:24.99,
+emoji:"🥩",
+description:"Tender steak served with a delicious side.",
+image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"BBQ Ribs",
+category:"mains",
+price:22.99,
+emoji:"🍖",
+description:"Slow-cooked ribs with smoky barbecue glaze.",
+image:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Grilled Salmon",
+category:"mains",
+price:21.99,
+emoji:"🐟",
+description:"Fresh salmon served with vegetables.",
+image:"https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Classic Meatloaf",
+category:"mains",
+price:16.99,
+emoji:"🍽️",
+description:"Traditional meatloaf with a savoury glaze.",
+image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Chocolate Cake",
+category:"desserts",
+price:7.99,
+emoji:"🍰",
+description:"Rich chocolate cake with smooth frosting.",
+image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"New York Cheesecake",
+category:"desserts",
+price:8.49,
+emoji:"🍰",
+description:"Creamy classic cheesecake with biscuit base.",
+image:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Chocolate Brownies",
+category:"desserts",
+price:5.99,
+emoji:"🍫",
+description:"Soft, rich and delicious chocolate brownies.",
+image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"American Apple Pie",
+category:"desserts",
+price:6.99,
+emoji:"🥧",
+description:"Classic apple pie with a golden crust.",
+image:"https://images.unsplash.com/photo-1621743478914-cc8a86d7e9c3?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Strawberry Milkshake",
+category:"drinks",
+price:5.99,
+emoji:"🍓",
+description:"Thick and creamy strawberry milkshake.",
+image:"https://images.unsplash.com/photo-1553787499-6f9133860278?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Chocolate Milkshake",
+category:"drinks",
+price:5.99,
+emoji:"🥤",
+description:"Rich chocolate blended with creamy milk.",
+image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Fresh Lemonade",
+category:"drinks",
+price:3.99,
+emoji:"🍋",
+description:"Refreshing homemade lemonade.",
+image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=700&q=85"
+},
+{
+name:"Classic Iced Tea",
+category:"drinks",
+price:3.49,
+emoji:"🧋",
+description:"Chilled refreshing American-style iced tea.",
+image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=85"
+}
+];
+/* UNIQUE IMAGE FALLBACK */
+function makeFallback(emoji, name) {
+    const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="700" height="450">
+        <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff1d6"/>
+                <stop offset="100%" stop-color="#e8c18b"/>
+            </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#bg)"/>
+        <circle cx="350" cy="180" r="115" fill="#ffffff" opacity=".7"/>
+        <text x="350" y="220" font-size="120" text-anchor="middle">${emoji}</text>
+        <text x="350" y="380" font-size="30" font-family="Arial" text-anchor="middle" fill="#333">${name}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(svg);
+}
+/* RENDER MENU */
+const foodGrid = document.getElementById("food-grid");
+function renderFoods(list) {
+    foodGrid.innerHTML = "";
+    list.forEach(food => {
+        const card = document.createElement("div");
+        card.className = "food-card";
+        const img = document.createElement("img");
+        img.src = food.image;
+        img.alt = food.name;
+        img.loading = "lazy";
+        img.onerror = function() {
+            this.onerror = null;
+            this.src = makeFallback(food.emoji, food.name);
+        };
+        const info = document.createElement("div");
+        info.className = "food-info";
+        const title = document.createElement("h3");
+        title.textContent = food.name;
+        const description = document.createElement("p");
+        description.textContent = food.description;
+        const bottom = document.createElement("div");
+        bottom.className = "food-bottom";
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = "$" + food.price.toFixed(2);
+        const button = document.createElement("button");
+        button.className = "add-btn";
+        button.textContent = "Add to Cart";
+        button.onclick = function() {
+            addToCart(food.name, food.price);
+        };
+        bottom.append(price, button);
+        info.append(title, description, bottom);
+        card.append(img, info);
+        foodGrid.appendChild(card);
+    });
+    document.getElementById("no-results").style.display =
+        list.length ? "none" : "block";
+}
+/* CATEGORY FILTER */
+function filterFood(category, button) {
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+    button.classList.add("active");
+    document.getElementById("food-search").value = "";
+    if(category === "all") {
+        renderFoods(foods);
+    } else {
+        renderFoods(
+            foods.filter(food => food.category === category)
+        );
+    }
+}
+/* SEARCH */
+function searchFood() {
+    const search = document
+        .getElementById("food-search")
+        .value.toLowerCase();
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+    renderFoods(
+        foods.filter(food =>
+            food.name.toLowerCase().includes(search) ||
+            food.category.toLowerCase().includes(search)
+        )
+    );
+}
+document.getElementById("food-search")
+.addEventListener("input", searchFood);
+/* CART */
+let cart = JSON.parse(
+    localStorage.getItem("tasteHubCart")
+) || [];
+function saveCart() {
+    localStorage.setItem(
+        "tasteHubCart",
+        JSON.stringify(cart)
+    );
+    updateCartCount();
+}
+function updateCartCount() {
+    const count = cart.reduce(
+        (total, item) => total + item.quantity, 0
+    );
+    document.getElementById("cart-count").textContent = count;
+}
+function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+    if(existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+    saveCart();
+    showToast(name + " added to cart!");
+}
+function showCart() {
+    const overlay = document.getElementById("cart-overlay");
+    const items = document.getElementById("cart-items");
+    items.innerHTML = "";
+    let total = 0;
+    if(cart.length === 0) {
+        items.textContent = "Your shopping cart is empty.";
+    } else {
+        cart.forEach((item, index) => {
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+            const row = document.createElement("div");
+            row.className = "cart-item";
+            const details = document.createElement("div");
+            details.textContent =
+                item.name + " × " + item.quantity +
+                " — $" + subtotal.toFixed(2);
+            const remove = document.createElement("button");
+            remove.textContent = "Remove";
+            remove.onclick = function() {
+                cart.splice(index, 1);
+                saveCart();
+                showCart();
+            };
+            row.append(details, remove);
+            items.appendChild(row);
+        });
+    }
+    document.getElementById("cart-total").textContent =
+        "Total: $" + total.toFixed(2);
+    overlay.style.display = "flex";
+}
+function closeCart() {
+    document.getElementById("cart-overlay").style.display = "none";
+}
+/* TOAST */
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.style.display = "block";
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 2500);
+}
+/* NEWSLETTER DEMO */
+function subscribe(event) {
+    event.preventDefault();
+    alert("Thank you for joining TASTE HUB!");
+    event.target.reset();
+}
+/* START WEBSITE */
+renderFoods(foods);
+updateCartCount();
+</script>
+</body>
+</html>
